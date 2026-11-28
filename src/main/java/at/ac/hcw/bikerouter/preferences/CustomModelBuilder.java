@@ -27,13 +27,13 @@ public class CustomModelBuilder {
     public static CustomModel from(PreferencesDto preferences) {
         CustomModel model = new CustomModel();
 
-        applyRule(model, "cycleway == LANE", preferences.getRoadClassCycleway());
-        applyRule(model, "cycleway == TRACK", preferences.getRoadClassCycleway());
+        applyRule(model, "cycleway == LANE", preferences.getCyclewayLane());
+        applyRule(model, "cycleway == TRACK", preferences.getCyclewayTrack());
         applyRule(model, "road_class == CYCLEWAY", preferences.getRoadClassCycleway());
         applyRule(model, "road_class == PRIMARY || road_class == SECONDARY || road_class == TRUNK", preferences.getRoadClassPrimarySecondaryTrunk());
         applyRule(model, "road_class == RESIDENTIAL", preferences.getRoadClassResidential());
-        applyRule(model, "road_class == PATH", preferences.getRoadClassResidential());
-        applyRule(model, "road_class == FOOTWAY || bike_road_access == YES", preferences.getRoadClassFootway());
+        applyRule(model, "road_class == PATH", preferences.getRoadClassPath());
+        applyRule(model, "road_class == FOOTWAY", preferences.getRoadClassFootway());
         applyRule(model, "surface == GRAVEL || surface == UNPAVED || surface == COBBLESTONE", preferences.getSurfaceCobblestoneGravelUnpaved());
         applyRule(model, "average_slope >= 4", preferences.getInclineAvgAboveFourPercent());
         applyRule(model, "average_slope <= -4", preferences.getDeclineAvgAboveFourPercent());

@@ -20,10 +20,6 @@ public class CustomModelBuilder {
         return CustomModel.merge(base, elevation);
     }
 
-    private static CustomModel merge(CustomModel m) {
-        return CustomModel.merge(base(), m);
-    }
-
     public static CustomModel from(PreferencesDto preferences) {
         CustomModel model = new CustomModel();
 
@@ -42,7 +38,6 @@ public class CustomModelBuilder {
         applyRule(model, "bike_road_access == DISMOUNT || get_off_bike", preferences.getBikeRoadAccessDismountOrGetOffBike());
         applyRule(model, "max_speed > 30", preferences.getMaxSpeedAboveThirty());
 
-
-        return merge(model);
+        return model;
     }
 }
